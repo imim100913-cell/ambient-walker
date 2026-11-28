@@ -1,0 +1,18 @@
+{
+ "area_id": "manazuru-test",
+ "bbox": [
+  139.114423,
+  35.126627,
+  139.149577,
+  35.155373
+ ],
+ "projection": "linear_cos",
+ "svg": {
+  "width": 1200,
+  "height": 1200
+ },
+ "center": [
+  139.132,
+  35.141
+ ]
+}
