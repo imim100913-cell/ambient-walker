@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>散歩の記録 | ambient-walker</title>
   <link rel="stylesheet" href="./style.css">
-  <script src="./app.js" defer></script>
+  <script src="./app.js" type="module"></script>
 </head>
 <body>
   <div class="page">
@@ -18,34 +18,89 @@
       <h1>散歩の記録</h1>
       <p id="message" class="message" role="status">データを読み込んでいます</p>
 
-      <section id="snapshot" class="snapshot" aria-labelledby="snapshot-heading" hidden>
-        <h2 id="snapshot-heading">現在の状態</h2>
-        <p id="walker-status" class="walker-status"></p>
-        <dl class="readings">
-          <div>
-            <dt id="place-label">現在地の種別</dt>
-            <dd id="place"></dd>
-          </div>
-          <div>
-            <dt>気温</dt>
-            <dd id="temperature"></dd>
-          </div>
-          <div>
-            <dt>降水量</dt>
-            <dd id="precipitation"></dd>
-          </div>
-        </dl>
-        <p class="updated">最終更新 <time id="updated-at"></time></p>
-      </section>
+      <div class="walk-controls">
+        <label id="fixture-area-label" hidden>街
+          <select id="fixture-area">
+            <option value="atami">熱海</option>
+            <option value="manazuru-test">真鶴</option>
+          </select>
+        </label>
+        <label>日付 <input id="walk-date" type="date"></label>
+        <button id="toggle-replay" type="button" hidden>この日を再生</button>
+      </div>
 
-      <section id="daily-log" class="daily-log" aria-labelledby="log-heading" hidden>
-        <header class="log-header">
-          <h2 id="log-heading">当日のログ</h2>
-          <time id="log-date"></time>
-        </header>
-        <p id="empty-log" class="message" hidden>この日の記録はまだありません</p>
-        <ol id="events" class="events" role="list"></ol>
-      </section>
+      <div class="walk-view">
+        <div class="map-column">
+          <section id="playback" class="playback" aria-label="再生操作" hidden>
+            <div class="playback-actions">
+              <time id="replay-clock"></time>
+              <button id="play" type="button">再生</button>
+              <label>速度
+                <select id="speed">
+                  <option value="288">288倍</option>
+                  <option value="96" selected>96倍</option>
+                  <option value="28.8">28.8倍</option>
+                </select>
+              </label>
+            </div>
+            <label class="seek-control">再生位置
+              <input id="seek" type="range" min="0" max="1000" value="0">
+            </label>
+          </section>
+
+          <section id="map-panel" class="map-panel" aria-labelledby="map-heading" hidden>
+            <header class="map-header">
+              <h2 id="map-heading">散歩地図</h2>
+              <p id="map-area"></p>
+            </header>
+            <svg id="map" role="img" aria-label="散歩の軌跡と現在位置">
+              <image id="roads" x="0" y="0"></image>
+              <g id="pois"></g>
+              <g id="trail"></g>
+              <polyline id="active-trail"></polyline>
+              <circle id="walker-dot" r="10" visibility="hidden"></circle>
+            </svg>
+            <ul class="map-legend" aria-label="凡例" role="list">
+              <li class="legend-position">現在位置</li>
+              <li class="legend-trail">到着済みの軌跡</li>
+              <li class="legend-active">補間した軌跡</li>
+              <li class="legend-poi">施設</li>
+            </ul>
+          </section>
+          <p id="map-message" class="message" role="status" hidden>地図を読み込めませんでした</p>
+        </div>
+
+        <div class="walk-details">
+          <section id="snapshot" class="snapshot" aria-labelledby="snapshot-heading" hidden>
+            <h2 id="snapshot-heading">現在の状態</h2>
+            <p id="walker-status" class="walker-status"></p>
+            <dl class="readings">
+              <div>
+                <dt id="place-label">現在地の種別</dt>
+                <dd id="place"></dd>
+              </div>
+              <div>
+                <dt>気温</dt>
+                <dd id="temperature"></dd>
+              </div>
+              <div>
+                <dt>降水量</dt>
+                <dd id="precipitation"></dd>
+              </div>
+            </dl>
+            <p class="updated">最終更新 <time id="updated-at"></time></p>
+          </section>
+
+          <section id="daily-log" class="daily-log" aria-labelledby="log-heading" hidden>
+            <header class="log-header">
+              <h2 id="log-heading">当日のログ</h2>
+              <time id="log-date"></time>
+            </header>
+            <p id="empty-log" class="message" hidden>この日の記録はまだありません</p>
+            <ol id="events" class="events" role="list" tabindex="0"></ol>
+          </section>
+        </div>
+      </div>
     </main>
 
     <footer class="credits">

@@ -1,0 +1,11 @@
+{
+ "area_id": "manazuru-test",
+ "display_name": "真鶴（テスト）",
+ "center": [
+  139.132,
+  35.141
+ ],
+ "radius_m": 1600,
+ "home_node": "1445559773",
+ "timezone": "Asia/Tokyo"
+}
