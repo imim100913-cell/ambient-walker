@@ -59,12 +59,16 @@ class Sim:
 
     # ---------- 初期状態 ----------
     @classmethod
-    def new_state(cls, area, start_date):
+    def new_state(cls, area, start_date, tz=None):
+        base_dt = datetime.fromisoformat(f"{start_date}T00:00:00")
+        if tz is not None:
+            base_dt = base_dt.replace(tzinfo=tz)
+        init_ts = _iso(base_dt)
         st = {
             "schema": 1,
             "area_id": area["area_id"],
-            "updated_at": f"{start_date}T00:00:00",
-            "simulated_until": f"{start_date}T00:00:00",
+            "updated_at": init_ts,
+            "simulated_until": init_ts,
             "rng": {"day": start_date, "seq": 0},
             "day": start_date,
             "outings_today": 0,
@@ -75,6 +79,7 @@ class Sim:
                 "place_label": label_for("home"),
                 "place_kind": "home",
                 "boundary_at": None,
+                "stay_until": None,
                 "home_next": None,
                 "leg": None,
             },
@@ -85,7 +90,7 @@ class Sim:
         sim = cls.__new__(cls)
         sim.area = area
         sim.state = st
-        wake = datetime.fromisoformat(f"{start_date}T06:05:00") + timedelta(
+        wake = base_dt.replace(hour=6, minute=5, second=0) + timedelta(
             minutes=sim._randint(0, 50))
         st["walker"]["boundary_at"] = _iso(wake)
         return st
@@ -143,6 +148,7 @@ class Sim:
         w = self.state["walker"]
         w["status"] = "home"
         w["home_next"] = "depart"
+        w["stay_until"] = None
         w["boundary_at"] = _iso(now + timedelta(minutes=self._randint(20, 70)))
         return {"ts": _iso(now), "type": "wake"}
 
@@ -150,9 +156,12 @@ class Sim:
         w = self.state["walker"]
         w["status"] = "sleeping"
         w["home_next"] = None
+        w["stay_until"] = None
         tomorrow = (now + timedelta(days=1)).date().isoformat()
         wake = datetime.fromisoformat(f"{tomorrow}T06:05:00") + timedelta(
             minutes=self._randint(0, 50))
+        if now.tzinfo is not None:
+            wake = wake.replace(tzinfo=now.tzinfo)
         w["boundary_at"] = _iso(wake)
         return {"ts": _iso(now), "type": "sleep"}
 
@@ -203,6 +212,7 @@ class Sim:
             w["place_label"] = label_for("home")
             w["place_kind"] = "home"
             w["status"] = "home"
+            w["stay_until"] = None
             self._enter_home(now)
             return {"ts": _iso(now), "type": "home", "place": label_for("home")}
         kind = leg["to_kind"]
@@ -215,6 +225,7 @@ class Sim:
         if wt["precip_mm"] > 0 and kind in INDOOR_KINDS:
             stay *= 1.3  # 雨の日は屋内で長く（§5-2）
         w["boundary_at"] = _iso(now + timedelta(minutes=stay))
+        w["stay_until"] = w["boundary_at"]
         return {"ts": _iso(now), "type": "arrive", "place": leg["to_label"]}
 
     # ---------- 行動決定 ----------
@@ -319,6 +330,7 @@ class Sim:
         }
         w["leg"] = leg
         w["status"] = "moving"
+        w["stay_until"] = None
         w["boundary_at"] = _iso(arrive)
         self.state["totals"]["distance_m_today"] += leg["distance_m"]
         self.state["totals"]["distance_m_all"] += leg["distance_m"]
