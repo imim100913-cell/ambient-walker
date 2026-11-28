@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>散歩の記録 | ambient-walker</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <p class="site-name">ambient-walker</p>
+      <p id="fixture-label" class="source-label" hidden>フィクスチャ表示</p>
+    </header>
+
+    <main>
+      <h1>散歩の記録</h1>
+      <p id="message" class="message" role="status">データを読み込んでいます</p>
+
+      <section id="snapshot" class="snapshot" aria-labelledby="snapshot-heading" hidden>
+        <h2 id="snapshot-heading">現在の状態</h2>
+        <p id="walker-status" class="walker-status"></p>
+        <dl class="readings">
+          <div>
+            <dt id="place-label">現在地の種別</dt>
+            <dd id="place"></dd>
+          </div>
+          <div>
+            <dt>気温</dt>
+            <dd id="temperature"></dd>
+          </div>
+          <div>
+            <dt>降水量</dt>
+            <dd id="precipitation"></dd>
+          </div>
+        </dl>
+        <p class="updated">最終更新 <time id="updated-at"></time></p>
+      </section>
+
+      <section id="daily-log" class="daily-log" aria-labelledby="log-heading" hidden>
+        <header class="log-header">
+          <h2 id="log-heading">当日のログ</h2>
+          <time id="log-date"></time>
+        </header>
+        <p id="empty-log" class="message" hidden>この日の記録はまだありません</p>
+        <ol id="events" class="events" role="list"></ol>
+      </section>
+    </main>
+
+    <footer class="credits">
+      <p><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>（<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>）</p>
+      <p>天気データ <a href="https://open-meteo.com/">Open-Meteo</a>（<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>）</p>
+    </footer>
+  </div>
+</body>
+</html>
