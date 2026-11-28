@@ -55,7 +55,7 @@ class Sim:
         self.pois = pois
         self.weather = weather
         self.state = state
-        self.home_node = area["home_node"]
+        self.home_node = str(area["home_node"])
 
     # ---------- 初期状態 ----------
     @classmethod
@@ -75,7 +75,7 @@ class Sim:
             "visited_today": [],
             "walker": {
                 "status": "sleeping",
-                "node_id": area["home_node"],
+                "node_id": str(area["home_node"]),
                 "place_label": label_for("home"),
                 "place_kind": "home",
                 "boundary_at": None,
@@ -133,16 +133,21 @@ class Sim:
         self._rollover_if_needed(now)
         status = w["status"]
         if status == "sleeping":
-            return self._fire_wake(now)
-        if status == "home":
+            ev = self._fire_wake(now)
+        elif status == "home":
             if w["home_next"] == "sleep":
-                return self._fire_sleep(now)
-            return self._fire_home_depart(now)
-        if status == "staying":
-            return self._fire_stay_end(now)
-        if status == "moving":
-            return self._fire_arrive(now)
-        raise ValueError(f"unknown status: {status}")
+                ev = self._fire_sleep(now)
+            else:
+                ev = self._fire_home_depart(now)
+        elif status == "staying":
+            ev = self._fire_stay_end(now)
+        elif status == "moving":
+            ev = self._fire_arrive(now)
+        else:
+            raise ValueError(f"unknown status: {status}")
+        w["stay_until"] = w["boundary_at"] if w["status"] == "staying" else None
+        self.state["simulated_until"] = _iso(now)
+        return ev
 
     def _fire_wake(self, now):
         w = self.state["walker"]
@@ -158,15 +163,15 @@ class Sim:
         w["home_next"] = None
         w["stay_until"] = None
         tomorrow = (now + timedelta(days=1)).date().isoformat()
-        wake = datetime.fromisoformat(f"{tomorrow}T06:05:00") + timedelta(
-            minutes=self._randint(0, 50))
+        wake_base = datetime.fromisoformat(f"{tomorrow}T06:05:00")
         if now.tzinfo is not None:
-            wake = wake.replace(tzinfo=now.tzinfo)
+            wake_base = wake_base.replace(tzinfo=now.tzinfo)
+        wake = wake_base + timedelta(minutes=self._randint(0, 50))
         w["boundary_at"] = _iso(wake)
         return {"ts": _iso(now), "type": "sleep"}
 
     def _sleep_boundary(self, now):
-        base = now.replace(hour=22, minute=35, second=0)
+        base = now.replace(hour=22, minute=35, second=0, microsecond=0)
         cand = base + timedelta(minutes=self._randint(0, 45))
         if cand <= now:
             cand = now + timedelta(minutes=self._randint(10, 30))
@@ -296,6 +301,14 @@ class Sim:
 
     def _plan_leg_home(self, now):
         w = self.state["walker"]
+        if str(w["node_id"]) == self.home_node:
+            w["place_label"] = label_for("home")
+            w["place_kind"] = "home"
+            w["status"] = "home"
+            w["stay_until"] = None
+            w["leg"] = None
+            self._enter_home(now)
+            return {"ts": _iso(now), "type": "home", "place": label_for("home")}
         dist, parent = self.graph.dijkstra_all(w["node_id"])
         d = dist.get(self.home_node)
         if d is None:
@@ -343,8 +356,67 @@ class Sim:
         }
 
     def make_gap(self, now):
-        """追いつき上限到達時の gap イベント（空白を捏造しない、§5-1）。"""
-        ev = {"ts": _iso(now), "type": "gap",
-              "from_ts": self.state["simulated_until"]}
-        self.state["last_gap"] = {"from": ev["from_ts"], "to": _iso(now)}
+        """追いつき上限到達時の gap イベント（空白を捏造しない、§5-1）。
+
+        現在位置は最後に確定した場所のまま維持し、未完了の移動レグがあれば破棄して、
+        次回は現在時刻以降から再開できるよう boundary_at を整合させる。
+        """
+        from_ts = self.state["simulated_until"]
+        w = self.state["walker"]
+        if w.get("leg") is not None:
+            unwalked = float(w["leg"].get("distance_m", 0.0))
+            self.state["totals"]["distance_m_today"] = max(
+                0.0, self.state["totals"]["distance_m_today"] - unwalked
+            )
+            self.state["totals"]["distance_m_all"] = max(
+                0.0, self.state["totals"]["distance_m_all"] - unwalked
+            )
+            w["leg"] = None
+        self._rollover_if_needed(now)
+        if w.get("place_kind") == "home" or str(w["node_id"]) == self.home_node:
+            w["node_id"] = self.home_node
+            w["place_kind"] = "home"
+            w["place_label"] = label_for("home")
+            if now.hour < 6:
+                w["status"] = "sleeping"
+                w["home_next"] = None
+                wake_base = now.replace(hour=6, minute=5, second=0, microsecond=0)
+                w["boundary_at"] = _iso(
+                    wake_base + timedelta(minutes=self._randint(0, 50))
+                )
+            elif now.hour >= 23:
+                w["status"] = "sleeping"
+                w["home_next"] = None
+                tomorrow = (now + timedelta(days=1)).date().isoformat()
+                wake_base = datetime.fromisoformat(f"{tomorrow}T06:05:00")
+                if now.tzinfo is not None:
+                    wake_base = wake_base.replace(tzinfo=now.tzinfo)
+                w["boundary_at"] = _iso(
+                    wake_base + timedelta(minutes=self._randint(0, 50))
+                )
+            else:
+                w["status"] = "home"
+                self._enter_home(now)
+        else:
+            w["status"] = "staying"
+            w["home_next"] = None
+            if now.hour < 6:
+                resume_base = now.replace(hour=6, minute=5, second=0, microsecond=0)
+                w["boundary_at"] = _iso(
+                    resume_base + timedelta(minutes=self._randint(0, 20))
+                )
+            elif now.hour >= 20:
+                cand = now + timedelta(minutes=self._randint(5, 15))
+                day_cap = now.replace(hour=23, minute=59, second=0, microsecond=0)
+                if cand > day_cap:
+                    cand = day_cap if day_cap > now else now + timedelta(seconds=60)
+                w["boundary_at"] = _iso(cand)
+            else:
+                lo, hi = STAY_MINUTES.get(w["place_kind"], (10, 30))
+                stay = self._uniform(lo, hi)
+                w["boundary_at"] = _iso(now + timedelta(minutes=stay))
+        w["stay_until"] = w["boundary_at"] if w["status"] == "staying" else None
+        self.state["simulated_until"] = _iso(now)
+        ev = {"ts": _iso(now), "type": "gap", "from_ts": from_ts}
+        self.state["last_gap"] = {"from": from_ts, "to": _iso(now)}
         return ev
