@@ -9,6 +9,7 @@
   --highlight: #e6eee5;
   --trail: #a4502f;
   --poi: #7d8477;
+  --filmed: #583c81;
   background: var(--page);
   color: var(--ink);
   font-family: system-ui, "Hiragino Sans", "Yu Gothic", sans-serif;
@@ -60,7 +61,7 @@ h1, h2, p, dl, dd {
   letter-spacing: 0.06em;
 }
 
-.source-label, .log-header time, #map-area, .updated, .credits {
+.source-label, .log-header time, #map-area, #video-time, .updated, .credits {
   color: var(--muted);
   font-size: 0.875rem;
 }
@@ -75,7 +76,7 @@ h2 {
   font-size: 1.1rem;
 }
 
-.message, .snapshot, .map-panel, .playback {
+.message, .snapshot, .map-panel, .playback, .video-panel {
   padding: 1rem clamp(1rem, 4vw, 1.5rem);
   border: 1px solid var(--line);
   border-radius: 0.65rem;
@@ -132,7 +133,7 @@ button:not(:disabled):hover {
   align-items: start;
 }
 
-.map-column, .walk-details {
+.map-column, .walk-details, .video-panel {
   min-width: 0;
 }
 
@@ -140,13 +141,45 @@ button:not(:disabled):hover {
   display: none;
 }
 
-.map-panel {
+.map-panel, .video-panel {
   overflow: hidden;
   padding: 0;
 }
 
 .map-header {
   padding: 0.7rem 1rem;
+}
+
+#walk-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #18221f;
+}
+
+.video-caption {
+  padding: 0.65rem 1rem 0.8rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.video-caption details {
+  margin-block-start: 0.35rem;
+}
+
+.video-caption summary {
+  width: fit-content;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.video-caption details p {
+  margin-block-start: 0.35rem;
+}
+
+.video-caption a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
 }
 
 #map {
@@ -187,6 +220,21 @@ button:not(:disabled):hover {
   stroke-width: 2;
 }
 
+#filmed-path, #filmed-dot {
+  stroke: var(--filmed);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+#filmed-path {
+  fill: none;
+  stroke-linecap: round;
+}
+
+#filmed-dot {
+  fill: var(--surface);
+}
+
 .map-legend {
   display: flex;
   flex-wrap: wrap;
@@ -224,6 +272,13 @@ button:not(:disabled):hover {
 
 .map-legend .legend-poi::before {
   background: var(--poi);
+}
+
+.map-legend .legend-filmed::before {
+  width: 0.55rem;
+  height: 0.55rem;
+  border: 2px solid var(--filmed);
+  border-radius: 50%;
 }
 
 .map-column > :not([hidden]) ~ :not([hidden]) {
@@ -338,6 +393,26 @@ button:not(:disabled):hover {
 @media (min-width: 55rem) {
   .walk-view:has(.map-column > :not([hidden])) {
     grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  }
+
+  .walk-view:has(.video-panel:not([hidden])) {
+    grid-template-areas:
+      "video map"
+      "details map";
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .walk-view:has(.video-panel:not([hidden])) .video-panel {
+    grid-area: video;
+  }
+
+  .walk-view:has(.video-panel:not([hidden])) .map-column {
+    grid-area: map;
+  }
+
+  .walk-view:has(.video-panel:not([hidden])) .walk-details {
+    grid-area: details;
   }
 
   .events {

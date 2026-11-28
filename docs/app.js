@@ -1,4 +1,5 @@
 import { loadMapPack, mountMap, traceLog, prepareLiveMap, liveMapFrame, replayMapFrame, showMapFrame } from "./walk-map.js";
+import { showWalkVideo } from "./walk-video.js";
 
 const timeZone = "Asia/Tokyo";
 const dayFormat = new Intl.DateTimeFormat("ja-JP", {
@@ -317,6 +318,7 @@ async function loadDashboard() {
       animateLive();
     }
   }
+  showWalkVideo(useFixture ? fixtureArea : snapshot?.areaId, pack?.project);
 }
 
 function selectDay(day, replay) {
@@ -385,6 +387,7 @@ areaSelect.addEventListener("change", () => {
   snapshot = null;
   pack = null;
   mapPanel.hidden = mapMessage.hidden = true;
+  showWalkVideo(fixtureArea);
   setDateLimits();
   selectDay(today(), false);
 });
@@ -395,6 +398,7 @@ document.getElementById("roads").addEventListener("error", () => {
 
 document.getElementById("fixture-label").hidden = !useFixture;
 document.getElementById("fixture-area-label").hidden = !useFixture;
+showWalkVideo(useFixture ? fixtureArea : undefined);
 setDateLimits();
 selectDay(today(), false);
 
