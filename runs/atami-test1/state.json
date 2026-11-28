@@ -1,0 +1,44 @@
+{
+ "schema": 1,
+ "area_id": "atami",
+ "updated_at": "2026-11-28T23:59:59",
+ "simulated_until": "2026-11-28T23:59:59",
+ "rng": {
+  "day": "2026-11-28",
+  "seq": 45
+ },
+ "day": "2026-11-28",
+ "outings_today": 9,
+ "visited_today": [
+  "n5001773149",
+  "n3591497608",
+  "w353386016",
+  "n3608457085",
+  "n3591691784",
+  "n3591728151",
+  "n5456526326",
+  "n14101894742",
+  "n3591716399"
+ ],
+ "walker": {
+  "status": "sleeping",
+  "node_id": "3593847018",
+  "place_label": "自宅",
+  "place_kind": "home",
+  "boundary_at": "2026-11-29T06:14:00",
+  "home_next": null,
+  "leg": null
+ },
+ "weather_now": {
+  "temp_c": 8.0,
+  "code": 2,
+  "precip_mm": 0.0,
+  "wind_kmh": 7.0,
+  "at": "2026-11-28T23:00:00"
+ },
+ "totals": {
+  "distance_m_today": 6701.8,
+  "distance_m_all": 6701.8
+ },
+ "last_gap": null
+}

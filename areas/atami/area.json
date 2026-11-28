@@ -1,0 +1,11 @@
+{
+ "area_id": "atami",
+ "display_name": "熱海",
+ "center": [
+  139.072,
+  35.096
+ ],
+ "radius_m": 1600,
+ "home_node": "3593847018",
+ "timezone": "Asia/Tokyo"
+}
