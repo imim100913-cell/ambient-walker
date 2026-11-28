@@ -35,5 +35,6 @@ class FixtureWeather:
     def snapshot(self, dt):
         w = self.weather_at(dt)
         w = dict(w)
-        w["at"] = dt.replace(minute=0, second=0).isoformat()
+        w["at"] = dt.replace(minute=0, second=0, microsecond=0).isoformat(
+            timespec="seconds")
         return w

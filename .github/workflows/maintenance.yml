@@ -1,0 +1,20 @@
+name: maintenance
+on:
+  workflow_dispatch: {}   # 手動実行のみ（自動スケジュール禁止）
+
+# 年次スクワッシュ等の手動保守ワークフロー雛形（設計書 §3-1 / §3-2 / §9 P1）。
+#
+# 想定用途（必要時のみ年1回・人手で確認して実行すること）:
+#   data ブランチのコミット履歴が肥大化した際に、
+#   現在の `state.json` と当年分の `logs/YYYY-*.jsonl` だけを残した
+#   新しい orphan ブランチへ作り替えて履歴を圧縮する置き場。
+#   事故防止のため自動化せず、A1 時点では雛形としてコメントのみ置く。
+
+jobs:
+  noop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: placeholder
+        run: |
+          echo "maintenance.yml is a manual placeholder for annual data branch squash (see design-v2.md §3-2)."
