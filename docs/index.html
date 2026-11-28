@@ -30,6 +30,26 @@
       </div>
 
       <div class="walk-view">
+        <section id="video-panel" class="video-panel" aria-labelledby="video-heading" hidden>
+          <header class="map-header">
+            <h2 id="video-heading">熱海の散歩映像</h2>
+            <p id="video-time">2018年公開の映像</p>
+          </header>
+          <video id="walk-video" controls playsinline preload="metadata" aria-labelledby="video-heading"></video>
+          <p id="video-error" class="message" role="status" hidden>映像を読み込めませんでした</p>
+          <div class="video-caption">
+            <p>坂道を歩いて、鳥居の前へ。</p>
+            <details>
+              <summary>映像の出典</summary>
+              <p>
+                Suit Travel「クラシック温泉地・熱海に行ってきた」の一部を抜粋し、音声を除いて掲載。
+                <a href="https://commons.wikimedia.org/?curid=152017960" target="_blank" rel="noopener">元の動画</a>
+                <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>
+              </p>
+            </details>
+          </div>
+        </section>
+
         <div class="map-column">
           <section id="playback" class="playback" aria-label="再生操作" hidden>
             <div class="playback-actions">
@@ -59,11 +79,16 @@
               <g id="trail"></g>
               <polyline id="active-trail"></polyline>
               <circle id="walker-dot" r="10" visibility="hidden"></circle>
+              <g id="filmed-position" visibility="hidden">
+                <polyline id="filmed-path"></polyline>
+                <circle id="filmed-dot" r="9"></circle>
+              </g>
             </svg>
             <ul class="map-legend" aria-label="凡例" role="list">
               <li class="legend-position">現在位置</li>
               <li class="legend-trail">到着済みの軌跡</li>
               <li class="legend-active">補間した軌跡</li>
+              <li id="filmed-legend" class="legend-filmed" hidden>撮影位置の目安</li>
               <li class="legend-poi">施設</li>
             </ul>
           </section>
