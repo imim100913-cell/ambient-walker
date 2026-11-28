@@ -27,3 +27,9 @@
 - **質問**: A1 完了条件に「main 側のファイル構成が §3-1 と一致する」とある一方、`ROADMAP.md` §4 および `antigravity-brief.md` 冒頭で「フロント（`docs/`）はトラックBの担当なので触らない」と規定されています。A1 では `docs/` を未作成のままにしてよいでしょうか。
 - **採用した保守的な解釈**: トラック分担の境界ルールに従い、`docs/` には一切触れずトラックB（B1）での作成に委ねました（根拠：ROADMAP §4 トラック分担）。
 - **影響範囲**: `docs/` のみ。トラックBのブランチとマージ競合しません。
+
+## A1-Q5: `agent/a1` マージ前の GitHub Actions `workflow_dispatch` 実行制約
+
+- **質問**: `ROADMAP.md` §5 では「`main` と `data` へ直接 push しない。成果は PR で `main` に戻す」と定められていますが、GitHub Actions の仕様上、新規ワークフロー（`.github/workflows/walker.yml`）がデフォルトブランチ（`main`）に一度も存在しない状態では `/actions/workflows` に登録されず（`total_count: 0`）、`workflow_dispatch` を API／UI から起動できません。PR マージ後に手動実行確認を行う手順でよいでしょうか。
+- **採用した保守的な解釈**: ブランチ規律（`main` 直接 push 禁止・PR 経由）を優先して `main` は変更せず、同一構成の Ubuntu 24.04 + Python 3.12（`-I -S` 純粋標準ライブラリ）環境上で `walker.yml` と同一の2クローン構成（本体＋`live/` に `data` ブランチ）を用いた連続実行リハーサルで動作を検証しました（根拠：ROADMAP §5 ブランチ規律、§6 優先順位④ 一般的な安全側）。
+- **影響範囲**: PR（`agent/a1` → `main`）のマージ直後に GitHub 上で `walker.yml` が有効化され、`workflow_dispatch` 2回連続実行および cron 定期実行が稼働可能になります。
