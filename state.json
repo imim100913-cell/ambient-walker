@@ -1,40 +1,45 @@
 {
   "schema": 1,
   "area_id": "atami",
-  "updated_at": "2026-12-08T09:52:16+09:00",
-  "simulated_until": "2026-12-08T09:52:16+09:00",
+  "updated_at": "2026-12-08T20:24:54+09:00",
+  "simulated_until": "2026-12-08T20:24:54+09:00",
   "rng": {
     "day": "2026-12-08",
-    "seq": 419
+    "seq": 445
   },
   "day": "2026-12-08",
-  "outings_today": 4,
+  "outings_today": 9,
   "visited_today": [
     "n3399186393",
     "n13274937821",
     "n14101894735",
-    "n1420994582"
+    "n1420994582",
+    "n13784209302",
+    "n14101894741",
+    "n3591650191",
+    "n1426869592",
+    "w564204042"
   ],
   "walker": {
-    "status": "staying",
-    "node_id": "691469444",
-    "place_label": "郵便局",
-    "place_kind": "post_office",
-    "boundary_at": "2026-12-08T09:59:57+09:00",
-    "stay_until": "2026-12-08T09:59:57+09:00",
-    "home_next": "depart",
+    "status": "home",
+    "node_id": "3593847018",
+    "place_label": "自宅",
+    "place_kind": "home",
+    "boundary_at": "2026-12-08T22:49:00+09:00",
+    "stay_until": null,
+    "home_next": "sleep",
     "leg": null
   },
   "weather_now": {
-    "temp_c": 17.7,
+    "temp_c": 16.7,
     "code": 1,
     "precip_mm": 0.0,
-    "wind_kmh": 18.9,
-    "at": "2026-12-08T09:00:00+09:00"
+    "wind_kmh": 17.5,
+    "at": "2026-12-08T20:00:00+09:00"
   },
   "totals": {
-    "distance_m_today": 4215.8,
-    "distance_m_all": 89209.6000000001
+    "distance_m_today": 10902.899999999998,
+    "distance_m_all": 95896.70000000008
   },
   "last_gap": null
 }
