@@ -1,38 +1,40 @@
 {
   "schema": 1,
   "area_id": "atami",
-  "updated_at": "2026-12-21T08:59:13+09:00",
-  "simulated_until": "2026-12-21T08:59:13+09:00",
+  "updated_at": "2026-12-21T12:57:57+09:00",
+  "simulated_until": "2026-12-21T12:57:57+09:00",
   "rng": {
     "day": "2026-12-21",
-    "seq": 987
+    "seq": 997
   },
   "day": "2026-12-21",
-  "outings_today": 2,
+  "outings_today": 4,
   "visited_today": [
     "n3608457085",
-    "n3600177257"
+    "n3600177257",
+    "n3591722680",
+    "n14101894741"
   ],
   "walker": {
     "status": "staying",
-    "node_id": "1706587509",
-    "place_label": "喫茶店",
-    "place_kind": "cafe",
-    "boundary_at": "2026-12-21T09:33:39+09:00",
-    "stay_until": "2026-12-21T09:33:39+09:00",
+    "node_id": "3532681648",
+    "place_label": "食堂",
+    "place_kind": "restaurant",
+    "boundary_at": "2026-12-21T13:43:02+09:00",
+    "stay_until": "2026-12-21T13:43:02+09:00",
     "home_next": "depart",
     "leg": null
   },
   "weather_now": {
-    "temp_c": 6.2,
+    "temp_c": 5.9,
     "code": 51,
     "precip_mm": 0.4,
-    "wind_kmh": 31.5,
-    "at": "2026-12-21T08:00:00+09:00"
+    "wind_kmh": 27.4,
+    "at": "2026-12-21T12:00:00+09:00"
   },
   "totals": {
-    "distance_m_today": 1296.6,
-    "distance_m_all": 186049.10000000012
+    "distance_m_today": 2426.8999999999996,
+    "distance_m_all": 187179.4000000001
   },
   "last_gap": null
 }
