@@ -1,25 +1,15 @@
 {
   "schema": 1,
   "area_id": "atami",
-  "updated_at": "2026-12-23T23:28:10+09:00",
-  "simulated_until": "2026-12-23T23:28:10+09:00",
+  "updated_at": "2026-12-24T05:03:41+09:00",
+  "simulated_until": "2026-12-24T05:03:41+09:00",
   "rng": {
-    "day": "2026-12-23",
+    "day": "2026-12-24",
     "seq": 1104
   },
-  "day": "2026-12-23",
-  "outings_today": 9,
-  "visited_today": [
-    "n264201692",
-    "n3593846542",
-    "n2789678615",
-    "n3999393673",
-    "n14099973747",
-    "n4991495484",
-    "n5001756278",
-    "n4991495490",
-    "n4428514993"
-  ],
+  "day": "2026-12-24",
+  "outings_today": 0,
+  "visited_today": [],
   "walker": {
     "status": "sleeping",
     "node_id": "3593847018",
@@ -31,14 +21,14 @@
     "leg": null
   },
   "weather_now": {
-    "temp_c": 11.4,
-    "code": 53,
-    "precip_mm": 0.6,
-    "wind_kmh": 22.8,
-    "at": "2026-12-23T23:00:00+09:00"
+    "temp_c": 9.7,
+    "code": 55,
+    "precip_mm": 1.2,
+    "wind_kmh": 15.8,
+    "at": "2026-12-24T05:00:00+09:00"
   },
   "totals": {
-    "distance_m_today": 18402.200000000004,
+    "distance_m_today": 0.0,
     "distance_m_all": 216862.70000000004
   },
   "last_gap": null
