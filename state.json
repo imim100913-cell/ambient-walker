@@ -1,87 +1,35 @@
 {
   "schema": 1,
   "area_id": "atami",
-  "updated_at": "2027-01-01T17:57:46+09:00",
-  "simulated_until": "2027-01-01T17:57:46+09:00",
+  "updated_at": "2027-01-02T02:01:58+09:00",
+  "simulated_until": "2027-01-02T02:01:58+09:00",
   "rng": {
-    "day": "2027-01-01",
-    "seq": 1490
+    "day": "2027-01-02",
+    "seq": 1498
   },
-  "day": "2027-01-01",
-  "outings_today": 8,
-  "visited_today": [
-    "w785255921",
-    "n3591689745",
-    "n5001756281",
-    "n3600289484",
-    "w564198586",
-    "n3591514890",
-    "n3600315298",
-    "n3591763811"
-  ],
+  "day": "2027-01-02",
+  "outings_today": 0,
+  "visited_today": [],
   "walker": {
-    "status": "moving",
-    "node_id": "1285768891",
-    "place_label": "薬局",
-    "place_kind": "pharmacy",
-    "boundary_at": "2027-01-01T17:59:57+09:00",
+    "status": "sleeping",
+    "node_id": "3593847018",
+    "place_label": "自宅",
+    "place_kind": "home",
+    "boundary_at": "2027-01-02T06:47:00+09:00",
     "stay_until": null,
-    "home_next": "depart",
-    "leg": {
-      "from_label": "薬局",
-      "to_label": "自宅",
-      "to_kind": "home",
-      "to_node": "3593847018",
-      "depart_at": "2027-01-01T17:57:27+09:00",
-      "arrive_at": "2027-01-01T17:59:57+09:00",
-      "distance_m": 184.0,
-      "route": [
-        [
-          139.073292,
-          35.096092
-        ],
-        [
-          139.073092,
-          35.096258
-        ],
-        [
-          139.072875,
-          35.096223
-        ],
-        [
-          139.072685,
-          35.096046
-        ],
-        [
-          139.072491,
-          35.096067
-        ],
-        [
-          139.072296,
-          35.096133
-        ],
-        [
-          139.072105,
-          35.095956
-        ],
-        [
-          139.071913,
-          35.09578
-        ]
-      ],
-      "speed_kmh": 4.428
-    }
+    "home_next": null,
+    "leg": null
   },
   "weather_now": {
-    "temp_c": 10.1,
+    "temp_c": 5.6,
     "code": 0,
     "precip_mm": 0.0,
-    "wind_kmh": 26.0,
-    "at": "2027-01-01T17:00:00+09:00"
+    "wind_kmh": 25.8,
+    "at": "2027-01-02T02:00:00+09:00"
   },
   "totals": {
-    "distance_m_today": 7751.200000000001,
-    "distance_m_all": 292229.89999999973
+    "distance_m_today": 0.0,
+    "distance_m_all": 293684.4999999997
   },
   "last_gap": null
 }
