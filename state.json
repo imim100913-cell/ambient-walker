@@ -1,37 +1,41 @@
 {
   "schema": 1,
   "area_id": "atami",
-  "updated_at": "2027-01-02T10:44:11+09:00",
-  "simulated_until": "2027-01-02T10:44:11+09:00",
+  "updated_at": "2027-01-02T17:36:48+09:00",
+  "simulated_until": "2027-01-02T17:36:48+09:00",
   "rng": {
     "day": "2027-01-02",
-    "seq": 1505
+    "seq": 1529
   },
   "day": "2027-01-02",
-  "outings_today": 1,
+  "outings_today": 5,
   "visited_today": [
-    "n3600382617"
+    "n3600382617",
+    "n3591639981",
+    "n5456723088",
+    "n1420994527",
+    "n14101894739"
   ],
   "walker": {
     "status": "home",
     "node_id": "3593847018",
     "place_label": "自宅",
     "place_kind": "home",
-    "boundary_at": "2027-01-02T11:07:55+09:00",
+    "boundary_at": "2027-01-02T18:16:57+09:00",
     "stay_until": null,
     "home_next": "depart",
     "leg": null
   },
   "weather_now": {
-    "temp_c": 6.6,
+    "temp_c": 7.0,
     "code": 0,
     "precip_mm": 0.0,
-    "wind_kmh": 38.6,
-    "at": "2027-01-02T10:00:00+09:00"
+    "wind_kmh": 39.9,
+    "at": "2027-01-02T17:00:00+09:00"
   },
   "totals": {
-    "distance_m_today": 736.0,
-    "distance_m_all": 294420.4999999997
+    "distance_m_today": 4442.400000000001,
+    "distance_m_all": 298126.89999999973
   },
   "last_gap": null
 }
